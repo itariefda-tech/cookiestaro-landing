@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Taro Cookies – Indo Agro Export</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --gold: #E7BF55;
+      --gold-soft: #f4e2a3;
+      --brown: #8A5A32;
+      --brown-dark: #5A371F;
+      --cream: #F5ECDA;
+      --green: #3CAB5B;
+      --bg-body: #f9f3e6;
+      --text-main: #3b2a1a;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+      line-height:1.6;
+    }
+    a{text-decoration:none;color:inherit;}
+    img{max-width:100%;display:block;}
+    .container{max-width:1120px;margin:0 auto;padding:0 1.5rem;}
+    header{
+      position:sticky;top:0;z-index:20;
+      background:rgba(245,236,218,0.96);
+      backdrop-filter:blur(8px);
+      border-bottom:1px solid rgba(0,0,0,0.05);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0.75rem 0;
+    }
+    .logo{
+      font-weight:700;font-size:1.15rem;
+      color:var(--brown-dark);
+      letter-spacing:0.06em;
+    }
+    .logo span{
+      color:var(--green);
+    }
+    .nav ul{
+      display:flex;gap:1.25rem;
+      font-size:0.9rem;
+    }
+    .nav a{position:relative;padding-bottom:0.2rem;}
+    .nav a::after{
+      content:"";position:absolute;left:0;bottom:0;
+      width:0;height:2px;background:var(--gold);
+      transition:width .2s ease;
+    }
+    .nav a:hover::after{width:100%;}
+
+    /* Hero */
+    .hero{
+      background: radial-gradient(circle at top left, #fff7d9 0, var(--cream) 40%, #f0dfbf 100%);
+      padding:3.5rem 0 3rem;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
+      gap:2.5rem;
+      align-items:center;
+    }
+    .hero-kicker{
+      font-size:0.8rem;
+      text-transform:uppercase;
+      letter-spacing:0.16em;
+      color:var(--green);
+      font-weight:600;
+      margin-bottom:0.5rem;
+    }
+    .hero h1{
+      font-size:2.4rem;
+      line-height:1.15;
+      color:var(--brown-dark);
+      margin-bottom:0.75rem;
+    }
+    .hero p{
+      font-size:0.98rem;
+      max-width:32rem;
+      margin-bottom:1.25rem;
+    }
+    .hero-badges{
+      display:flex;flex-wrap:wrap;gap:0.5rem;
+      margin-bottom:1.5rem;
+    }
+    .badge{
+      font-size:0.8rem;
+      padding:0.35rem 0.7rem;
+      border-radius:999px;
+      border:1px solid rgba(0,0,0,0.07);
+      background:rgba(255,255,255,0.7);
+      display:inline-flex;align-items:center;gap:0.35rem;
+    }
+    .badge-dot{
+      width:6px;height:6px;border-radius:999px;
+      background:var(--gold);
+    }
+    .hero-cta{
+      display:flex;flex-wrap:wrap;gap:0.75rem;
+    }
+    .btn{
+      padding:0.65rem 1.1rem;
+      border-radius:999px;
+      border:none;
+      cursor:pointer;
+      font-size:0.9rem;
+      font-weight:600;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--gold),#f5d46f);
+      color:#3c2d14;
+      box-shadow:0 10px 18px rgba(0,0,0,0.08);
+    }
+    .btn-secondary{
+      background:transparent;
+      border:1px solid rgba(0,0,0,0.1);
+      color:var(--brown-dark);
+    }
+    .hero-img-wrap{
+      position:relative;
+    }
+    .hero-card{
+      background:#fff;
+      border-radius:26px;
+      padding:1rem;
+      box-shadow:0 18px 40px rgba(0,0,0,0.12);
+    }
+    .hero-chip{
+      position:absolute;
+      bottom:-0.75rem;right:-0.75rem;
+      background:rgba(255,255,255,0.92);
+      border-radius:18px;
+      padding:0.5rem 0.8rem;
+      font-size:0.78rem;
+      box-shadow:0 10px 25px rgba(0,0,0,0.12);
+    }
+    .hero-chip span{
+      color:var(--green);
+      font-weight:600;
+    }
+
+    section{padding:3rem 0;}
+    .section-title{
+      font-size:1.5rem;
+      margin-bottom:0.75rem;
+      color:var(--brown-dark);
+    }
+    .section-sub{
+      font-size:0.95rem;
+      color:#6b5644;
+      max-width:36rem;
+    }
+
+    /* About */
+    .about-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
+      gap:2rem;
+      align-items:start;
+    }
+    .about-card{
+      background:#fff;
+      border-radius:20px;
+      padding:1.5rem;
+      box-shadow:0 12px 30px rgba(0,0,0,0.06);
+      border:1px solid rgba(231,191,85,0.2);
+    }
+    .about-list{
+      margin-top:1rem;
+      display:grid;
+      gap:0.5rem;
+      font-size:0.9rem;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:0.4rem;
+      padding:0.3rem 0.7rem;
+      border-radius:999px;
+      background:rgba(60,171,91,0.06);
+      font-size:0.8rem;
+      color:#2f6140;
+    }
+    .pill-dot{
+      width:7px;height:7px;border-radius:999px;
+      background:var(--green);
+    }
+
+    /* Why section */
+    .why-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:1.5rem;
+      margin-top:1.5rem;
+    }
+    .why-card{
+      background:#fff;
+      border-radius:18px;
+      padding:1.25rem;
+      border:1px solid rgba(0,0,0,0.04);
+      box-shadow:0 10px 24px rgba(0,0,0,0.04);
+    }
+    .why-tag{
+      font-size:0.78rem;
+      text-transform:uppercase;
+      letter-spacing:0.16em;
+      color:var(--green);
+      margin-bottom:0.4rem;
+    }
+    .why-card h3{
+      font-size:1.02rem;
+      margin-bottom:0.4rem;
+      color:var(--brown-dark);
+    }
+    .why-card p{
+      font-size:0.88rem;
+      color:#6b5644;
+    }
+
+    /* Products */
+    .products-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:1.75rem;
+      margin-top:1.5rem;
+    }
+    .product-card{
+      background:#fff;
+      border-radius:18px;
+      padding:1rem 1rem 1.25rem;
+      box-shadow:0 10px 24px rgba(0,0,0,0.06);
+      border:1px solid rgba(0,0,0,0.03);
+    }
+    .product-chip{
+      display:inline-block;
+      font-size:0.7rem;
+      text-transform:uppercase;
+      letter-spacing:0.14em;
+      color:var(--green);
+      margin-bottom:0.25rem;
+    }
+    .product-card h3{
+      font-size:1rem;
+      margin-bottom:0.3rem;
+      color:var(--brown-dark);
+    }
+    .product-card p{
+      font-size:0.88rem;
+      color:#6b5644;
+      margin-bottom:0.75rem;
+    }
+    .product-meta{
+      font-size:0.78rem;
+      color:#836953;
+    }
+
+    /* Quality / contact */
+    .quality-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+      gap:2rem;
+      align-items:center;
+    }
+    .quality-badge{
+      width:140px;
+      aspect-ratio:1/1;
+      border-radius:50%;
+      background:radial-gradient(circle,var(--gold-soft),var(--gold));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#6b4a1a;
+      margin:0 auto;
+      box-shadow:0 16px 35px rgba(0,0,0,0.18);
+    }
+    .contact-card{
+      background:#fff;
+      border-radius:20px;
+      padding:1.5rem;
+      box-shadow:0 16px 32px rgba(0,0,0,0.08);
+      border:1px solid rgba(0,0,0,0.04);
+      max-width:420px;
+    }
+    .contact-card h3{
+      font-size:1.05rem;
+      margin-bottom:0.4rem;
+      color:var(--brown-dark);
+    }
+    .contact-row{
+      font-size:0.9rem;
+      margin-bottom:0.25rem;
+    }
+    footer{
+      padding:1.5rem 0 2rem;
+      font-size:0.8rem;
+      text-align:center;
+      color:#7a6654;
+    }
+
+    /* Responsive */
+    @media (max-width: 800px){
+      .hero-grid,
+      .about-grid,
+      .quality-grid{
+        grid-template-columns:1fr;
+      }
+      .hero{
+        padding-top:2.5rem;
+      }
+      .hero h1{
+        font-size:2rem;
+      }
+      .nav ul{
+        display:none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">TARO<span>COOKIES</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#why">Why Taro</a></li>
+      <li><a href="#quality">Quality</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-kicker">Gluten-Free Soft Cookies from Indonesia</div>
+        <h1>Premium Taro Cookies for Global Markets</h1>
+        <p>
+          Soft, gluten-free cookies crafted from Indonesian taro, Java almond, cheese, chocolate, and ginger.
+          Designed for premium retail, hampers, and export gifting programs.
+        </p>
+        <div class="hero-badges">
+          <div class="badge"><span class="badge-dot"></span> 100% Gluten-Free</div>
+          <div class="badge"><span class="badge-dot"></span> Indonesian Taro &amp; Java Almond</div>
+          <div class="badge"><span class="badge-dot"></span> HACCP Certified</div>
+        </div>
+        <div class="hero-cta">
+          <button class="btn btn-primary">Download Product Catalogue</button>
+          <button class="btn btn-secondary">Contact Our Export Team</button>
+        </div>
+      </div>
+      <div class="hero-img-wrap">
+        <div class="hero-card">
+          <!-- Taruh foto cookies talas PNG di sini -->
+          <img src="img/taro-java-almond.png" alt="Taro Cookies" />
+        </div>
+        <div class="hero-chip">
+          Soft &amp; Gluten-Free <span>• Taro Cookies</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container about-grid">
+      <div>
+        <h2 class="section-title">About Taro Cookies by Indo Agro Export</h2>
+        <p class="section-sub">
+          We turn Indonesia’s local taro into premium gluten-free cookies for global markets.
+          Our products combine heritage ingredients with modern food technology, delivering soft-textured
+          cookies that feel comforting yet refined.
+        </p>
+        <div class="about-list">
+          <div>• Based in Jakarta, Indonesia, serving Asia, GCC countries, and Europe.</div>
+          <div>• Focus on export-ready packaging, long shelf life, and consistent quality.</div>
+          <div>• Suitable for distributors, importers, private label, and gifting programs.</div>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="pill"><span class="pill-dot"></span> Our Core Strengths</div>
+        <p style="margin-top:0.6rem;font-size:0.9rem;">
+          <strong>Indonesian Taro</strong> gives our cookies a unique soft texture and warm, earthy aroma.<br/>
+          <strong>Gluten-Free recipes</strong> meet modern wellness trends while keeping the taste indulgent and satisfying.
+        </p>
+        <ul class="about-list">
+          <li>• Soft bite from outside to centre, not dry and not crispy.</li>
+          <li>• Balanced sweetness suitable for family markets.</li>
+          <li>• Clean label ingredients with a comforting flavour profile.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY TARO / GLUTEN-FREE -->
+  <section id="why">
+    <div class="container">
+      <h2 class="section-title">Why Taro, Why Gluten-Free?</h2>
+      <p class="section-sub">
+        Indonesian taro and gluten-free formulations give our cookies a strong story, a softer texture,
+        and access to growing health-conscious segments worldwide.
+      </p>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-tag">Indonesian Taro</div>
+          <h3>Heritage Root, Modern Cookie</h3>
+          <p>
+            Taro has been part of Indonesian cuisine for generations. In our cookies, taro flour creates a gentle,
+            soft texture with a warm, slightly earthy note that sets our products apart from ordinary wheat-based cookies.
+          </p>
+        </div>
+        <div class="why-card">
+          <div class="why-tag">Gluten-Free</div>
+          <h3>Better-for-You Indulgence</h3>
+          <p>
+            100% gluten-free recipes make our cookies suitable for modern consumers seeking lighter, cleaner snacks.
+            They are friendly for family markets, from kids to seniors, while still tasting rich and satisfying.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="container">
+      <h2 class="section-title">Our Taro Cookies Collection</h2>
+      <p class="section-sub">
+        All variants are gluten-free, taro-based, and carefully crafted for export-ready quality.
+      </p>
+      <div class="products-grid">
+        <div class="product-card">
+          <div class="product-chip">Gluten-Free</div>
+          <h3>Taro Java Almond Cookies</h3>
+          <p>
+            Soft almond cookies with Indonesian taro and Java almond topping – warm, nutty, and comforting.
+          </p>
+          <div class="product-meta">Available in 400 ml &amp; 800 ml jars.</div>
+        </div>
+        <div class="product-card">
+          <div class="product-chip">Gluten-Free</div>
+          <h3>Taro Sago Cheese</h3>
+          <p>
+            A creamy blend of taro starch, real cheese, and coconut milk aroma – crisp yet tender on each bite.
+          </p>
+          <div class="product-meta">Ideal for cheese lovers and tea-time gifting.</div>
+        </div>
+        <div class="product-card">
+          <div class="product-chip">Gluten-Free</div>
+          <h3>Taro Choco Cookies</h3>
+          <p>
+            Palm sugar, choco chips, and taro flour create a deeper, more authentic chocolate cookie profile.
+          </p>
+          <div class="product-meta">Perfect for premium chocolate-focused assortments.</div>
+        </div>
+        <div class="product-card">
+          <div class="product-chip">Gluten-Free</div>
+          <h3>Taro Ginger Stick</h3>
+          <p>
+            Light ginger sticks made from taro starch and real ginger, delivering a naturally warming sensation.
+          </p>
+          <div class="product-meta">Attractive for health and wellness snack markets.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALITY & CONTACT -->
+  <section id="quality">
+    <div class="container quality-grid">
+      <div>
+        <h2 class="section-title">Quality &amp; Food Safety</h2>
+        <p class="section-sub">
+          Our cookies are produced under HACCP-certified processes, with stable shelf life and consistent sensory quality.
+          We focus on reliability so that buyers can confidently grow their markets with us.
+        </p>
+        <ul class="about-list">
+          <li>• HACCP Certified production.</li>
+          <li>• 6–12 month shelf life depending on variant.</li>
+          <li>• Premium jar packaging suitable for gifting &amp; retail.</li>
+          <li>• Reliable supply for distributors, importers, and private label projects.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="quality-badge">
+          HACCP<br/>CERTIFIED
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container" style="display:flex;justify-content:flex-end;">
+      <div class="contact-card">
+        <h3>Contact &amp; Export Inquiry</h3>
+        <p style="font-size:0.9rem;margin-bottom:0.75rem;">
+          For price offers, private label, or distributor partnerships, please contact our export representative:
+        </p>
+        <div class="contact-row"><strong>Sri Sianturi</strong> – Director</div>
+        <div class="contact-row">WhatsApp: +62 812 9329 4016</div>
+        <div class="contact-row">Email: sales@indoagroharvest.com</div>
+        <div class="contact-row">Website: tarocookies.indoagrotrusted.com</div>
+        <div class="contact-row" style="margin-top:0.4rem;">
+          Wirausaha Building, Jl. HR. Rasuna Said Kav.5 Unit 104, 1st Floor,<br/>
+          Karet, Setiabudi, Jakarta Selatan, Indonesia 12920
+        </div>
+        <button class="btn btn-primary" style="margin-top:0.9rem;width:100%;">Send Export Inquiry</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> Taro Cookies · Indo Agro Export · All rights reserved.
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
